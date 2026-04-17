@@ -10,7 +10,7 @@ try:
     from __pypy__.time import clock_gettime  # type: ignore
 
     def monotonic():
-        return clock_gettime(CLOCK_MONOTONIC)
+        pass
 
 except ImportError:
     from timeit import default_timer

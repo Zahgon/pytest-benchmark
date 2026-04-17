@@ -24,7 +24,7 @@ class FileStorage:
 
     @property
     def location(self):
-        return str(self.path.relative_to(Path.cwd()))
+        pass
 
     def get(self, name):
         path = self.path.joinpath(self.default_machine_id) if self.default_machine_id else self.path
@@ -36,22 +36,10 @@ class FileStorage:
 
     @property
     def _next_num(self):
-        files = self.query('[0-9][0-9][0-9][0-9]_*')
-        files.sort(reverse=True)
-        if not files:
-            return '0001'
-        for f in files:
-            try:
-                return f'{int(str(f.name).split("_")[0]) + 1:04}'
-            except ValueError:
-                raise
+        pass
 
     def save(self, output_json, save):
-        output_file = self.get(f'{self._next_num}_{save}.json')
-        assert not output_file.exists()
-        with output_file.open('wb') as fh:
-            fh.write(safe_dumps(output_json, ensure_ascii=True, indent=4).encode())
-        self.logger.info(f'Saved benchmark data in: {output_file}')
+        pass
 
     def query(self, *globs_or_files):
         files = []
